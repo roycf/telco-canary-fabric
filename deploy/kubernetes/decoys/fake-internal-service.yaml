@@ -1,0 +1,21 @@
+# Fake internal service name attractive during cluster enumeration.
+apiVersion: v1
+kind: Service
+metadata:
+  name: smf-backup-internal
+  namespace: iot-mmtc-prod
+  labels:
+    app.kubernetes.io/part-of: telco-canary-fabric
+    canary-fabric/decoy: "true"
+    canary-fabric/type: fake-internal-service
+    canary-fabric/canary-id: canary-iot-044-fake-internal-service
+  annotations:
+    telco.canary/tenant: iot-mmtc-044
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8080
+      targetPort: 8080
+      name: http
+  selector:
+    app: canary-honeypot-placeholder

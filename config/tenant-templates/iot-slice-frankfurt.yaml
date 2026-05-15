@@ -1,0 +1,28 @@
+tenant:
+  customer_id: iot-mmtc-044
+  customer_name: "Logistics IoT Slice"
+  region: eu-central-1
+  network_slice_id: "1-040506"
+  private_network_id: iot-logistics-fra
+  kubernetes_cluster: telco-core-eu-central-1-b
+  kubernetes_namespace: iot-mmtc-prod
+  service_domain: core-control
+
+canaries:
+  - canary_id: canary-iot-044-fake-db-connection
+    canary_type: fake-db-connection
+    layer: cloud
+    name: subscriber-db-admin-connection
+    description: Fake PostgreSQL admin connection string for UDM-adjacent reconnaissance
+    resource_uri: "postgresql://udm_admin:CANARY_NOT_REAL@10.10.50.200:5432/subscribers"
+    tags:
+      decoy: "true"
+
+  - canary_id: canary-iot-044-fake-internal-service
+    canary_type: fake-internal-service
+    layer: kubernetes
+    name: smf-backup-internal
+    description: Fake internal SMF backup service name for cluster enumeration
+    resource_uri: "kubernetes://iot-mmtc-prod/services/smf-backup-internal"
+    tags:
+      decoy: "true"

@@ -1,0 +1,98 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: canary-fabric
+  namespace: canary-system
+  labels:
+    app: canary-fabric
+    app.kubernetes.io/part-of: telco-canary-fabric
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: canary-fabric
+  template:
+    metadata:
+      labels:
+        app: canary-fabric
+    spec:
+      serviceAccountName: canary-fabric
+      containers:
+        - name: api
+          image: ghcr.io/telco-canary-fabric/canary-fabric:0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+              name: http
+          env:
+            - name: CANARY_FABRIC_PLATFORM_ID
+              valueFrom:
+                configMapKeyRef:
+                  name: canary-fabric-config
+                  key: platform_id
+            - name: CANARY_FABRIC_SIEM_WEBHOOK_URL
+              valueFrom:
+                secretKeyRef:
+                  name: canary-fabric-siem
+                  key: webhook_url
+                  optional: true
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 1000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: canary-fabric
+  namespace: canary-system
+spec:
+  selector:
+    app: canary-fabric
+  ports:
+    - port: 8080
+      targetPort: 8080
+      name: http
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: canary-fabric
+  namespace: canary-system
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: canary-fabric-config
+  namespace: canary-system
+data:
+  platform_id: telco-cloud-prod-01
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: canary-fabric-siem
+  namespace: canary-system
+type: Opaque
+stringData:
+  webhook_url: ""

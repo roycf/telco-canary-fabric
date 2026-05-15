@@ -1,0 +1,37 @@
+# Reference catalog of supported canary types and deployment layers.
+# Legitimate 5G NFs (AMF, SMF, UPF, etc.) must NEVER interact with these resources.
+
+layers:
+  cloud:
+    description: Fake cloud credentials, IAM, storage, DB strings — outside packet path
+    types:
+      - fake-cloud-key
+      - fake-iam-role
+      - fake-storage-bucket
+      - fake-db-connection
+  kubernetes:
+    description: Fake secrets, service accounts, internal services, registry tokens
+    types:
+      - fake-k8s-secret
+      - fake-service-account
+      - fake-internal-service
+      - fake-registry-token
+  5g_core_passive:
+    description: Passive decoys — not in live signalling or subscriber auth chain
+    types:
+      - fake-nrf-admin-api
+      - fake-management-doc
+  edge_adjacent:
+    description: Around UPF/N6 — never inline on high-throughput user plane
+    types:
+      - fake-n6-endpoint
+      - fake-diagnostic-url
+  devops:
+    description: CI/CD and Terraform-adjacent references (extend via tenant templates)
+    types: []
+
+safety_rules:
+  - Do not deploy decoys in production AMF/SMF/UPF service chains
+  - Do not intercept or modify live N2/N3/N4/N6 traffic
+  - Use isolated namespaces for NRF-like decoy services
+  - Tag every canary with tenant, region, slice, and namespace for SOC context

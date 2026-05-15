@@ -1,0 +1,13 @@
+apiVersion: v2
+name: canary-fabric
+description: Tenant-aware canary deception control plane for cloud-native 5G
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+keywords:
+  - security
+  - canary
+  - 5g
+  - deception
+maintainers:
+  - name: Telco Canary Fabric Contributors

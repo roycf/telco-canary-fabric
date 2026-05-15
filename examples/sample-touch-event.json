@@ -1,0 +1,23 @@
+{
+  "canary_id": "canary-ent-012-fake-cloud-key-01",
+  "canary_type": "fake-cloud-key",
+  "tenant": {
+    "customer_id": "ent-plant-012",
+    "customer_name": "Acme Industrial Campus",
+    "region": "eu-west-2",
+    "network_slice_id": "1-010203",
+    "private_network_id": "p5g-acme-lon-01",
+    "kubernetes_cluster": "telco-core-eu-west-2-a",
+    "kubernetes_namespace": "enterprise-plant-prod",
+    "service_domain": "core-control"
+  },
+  "action": "credential_use",
+  "actor_type": "workload",
+  "source_ip": "10.42.18.77",
+  "source_workload": "enterprise-plant-prod/debug-sidecar-7f8c9d",
+  "source_principal": "system:serviceaccount:enterprise-plant-prod:default",
+  "metadata": {
+    "user_agent": "aws-cli/2.15.0",
+    "detector": "cloud-trail-canary-hook"
+  }
+}

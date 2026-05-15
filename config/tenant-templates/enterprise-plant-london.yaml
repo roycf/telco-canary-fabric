@@ -1,0 +1,51 @@
+# Example tenant: enterprise private 5G — London region, production namespace
+tenant:
+  customer_id: ent-plant-012
+  customer_name: "Acme Industrial Campus"
+  region: eu-west-2
+  network_slice_id: "1-010203"
+  private_network_id: p5g-acme-lon-01
+  kubernetes_cluster: telco-core-eu-west-2-a
+  kubernetes_namespace: enterprise-plant-prod
+  service_domain: core-control
+
+canaries:
+  - canary_id: canary-ent-012-fake-cloud-key-01
+    canary_type: fake-cloud-key
+    layer: cloud
+    name: decoy-aws-access-key-plant-prod
+    description: Fake AWS access key in env/CI — never used by real NFs
+    resource_uri: "arn:aws:secretsmanager:eu-west-2:000000000000:secret:canary/fake-plant-admin"
+    tags:
+      environment: production
+      decoy: "true"
+
+  - canary_id: canary-ent-012-fake-k8s-secret-nrf
+    canary_type: fake-k8s-secret
+    layer: kubernetes
+    name: nrf-admin-bootstrap-token
+    description: Fake NRF admin credential — AMF/SMF must not read this secret
+    resource_uri: "kubernetes://enterprise-plant-prod/secrets/nrf-admin-bootstrap"
+    tags:
+      nf_family: nrf
+      decoy: "true"
+
+  - canary_id: canary-ent-012-fake-nrf-admin-api
+    canary_type: fake-nrf-admin-api
+    layer: 5g_core_passive
+    name: nrf-internal-admin-v2
+    description: Passive decoy NRF admin API in non-production adjacent namespace
+    resource_uri: "http://nrf-admin-decoy.canary-5g.svc.cluster.local:8080/nnrf-admin/v1"
+    tags:
+      passive: "true"
+      decoy: "true"
+
+  - canary_id: canary-ent-012-fake-n6-diag
+    canary_type: fake-n6-endpoint
+    layer: edge_adjacent
+    name: upf-n6-internal-diag
+    description: Fake N6 diagnostic target adjacent to UPF — not on packet path
+    resource_uri: "http://10.240.0.99:9090/internal/upf-diag"
+    tags:
+      upf_adjacent: "true"
+      decoy: "true"

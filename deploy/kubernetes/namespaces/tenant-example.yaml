@@ -1,0 +1,16 @@
+# Example tenant namespaces — production 5G workloads live here; decoys are labeled separately.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: enterprise-plant-prod
+  labels:
+    telco.canary/tenant: ent-plant-012
+    telco.canary/region: eu-west-2
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: iot-mmtc-prod
+  labels:
+    telco.canary/tenant: iot-mmtc-044
+    telco.canary/region: eu-central-1

@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: canary-system
+  labels:
+    app.kubernetes.io/part-of: telco-canary-fabric
+    telco.canary/role: control-plane
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: canary-5g
+  labels:
+    app.kubernetes.io/part-of: telco-canary-fabric
+    telco.canary/role: passive-5g-decoys
+  annotations:
+    telco.canary/safety: "Not part of production NRF/AMF/SMF service chain"
