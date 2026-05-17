@@ -2,7 +2,7 @@
 
 **Tenant-aware canary deception for cloud-native 5G platforms**
 
-Telco Canary Fabric is a reference implementation of assume-breach detection for Mavenir-style, cloud-native 5G cores. It deploys realistic decoy credentials, APIs, Kubernetes objects, and cloud references **beside** the production packet path—not inside AMF, SMF, UPF, or subscriber signalling—so that any interaction with a canary becomes a high-confidence compromise signal.
+Telco Canary Fabric is a reference implementation of assume-breach detection for cloud-native 5G cores. It deploys realistic decoy credentials, APIs, Kubernetes objects, and cloud references **beside** the production packet path—not inside AMF, SMF, UPF, or subscriber signalling—so that any interaction with a canary becomes a high-confidence compromise signal.
 
 ## Architecture at a glance
 
